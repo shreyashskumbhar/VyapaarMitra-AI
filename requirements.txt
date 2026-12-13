@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+PyJWT
+cryptography
+streamlit
+requests
+python-dotenv
+

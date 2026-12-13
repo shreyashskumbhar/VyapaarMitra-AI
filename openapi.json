@@ -1,0 +1,541 @@
+﻿{
+    "openapi":  "3.1.0",
+    "info":  {
+                 "title":  "VyapaarMitra AI API",
+                 "description":  "Business management API for street vendors",
+                 "version":  "1.0.0"
+             },
+    "paths":  {
+                  "/":  {
+                            "get":  {
+                                        "summary":  "Home",
+                                        "operationId":  "home__get",
+                                        "responses":  {
+                                                          "200":  {
+                                                                      "description":  "Successful Response",
+                                                                      "content":  {
+                                                                                      "application/json":  {
+                                                                                                               "schema":  {
+
+                                                                                                                          }
+                                                                                                           }
+                                                                                  }
+                                                                  }
+                                                      }
+                                    }
+                        },
+                  "/health":  {
+                                  "get":  {
+                                              "summary":  "Health Check",
+                                              "operationId":  "health_check_health_get",
+                                              "responses":  {
+                                                                "200":  {
+                                                                            "description":  "Successful Response",
+                                                                            "content":  {
+                                                                                            "application/json":  {
+                                                                                                                     "schema":  {
+
+                                                                                                                                }
+                                                                                                                 }
+                                                                                        }
+                                                                        }
+                                                            }
+                                          }
+                              },
+                  "/products":  {
+                                    "get":  {
+                                                "summary":  "View Products",
+                                                "operationId":  "view_products_products_get",
+                                                "responses":  {
+                                                                  "200":  {
+                                                                              "description":  "Successful Response",
+                                                                              "content":  {
+                                                                                              "application/json":  {
+                                                                                                                       "schema":  {
+
+                                                                                                                                  }
+                                                                                                                   }
+                                                                                          }
+                                                                          }
+                                                              },
+                                                "security":  [
+                                                                 {
+                                                                     "APIKeyHeader":  [
+
+                                                                                      ]
+                                                                 }
+                                                             ]
+                                            },
+                                    "post":  {
+                                                 "summary":  "Add Product",
+                                                 "operationId":  "add_product_products_post",
+                                                 "requestBody":  {
+                                                                     "content":  {
+                                                                                     "application/json":  {
+                                                                                                              "schema":  {
+                                                                                                                             "$ref":  "#/components/schemas/ProductCreate"
+                                                                                                                         }
+                                                                                                          }
+                                                                                 },
+                                                                     "required":  true
+                                                                 },
+                                                 "responses":  {
+                                                                   "201":  {
+                                                                               "description":  "Successful Response",
+                                                                               "content":  {
+                                                                                               "application/json":  {
+                                                                                                                        "schema":  {
+
+                                                                                                                                   }
+                                                                                                                    }
+                                                                                           }
+                                                                           },
+                                                                   "422":  {
+                                                                               "description":  "Validation Error",
+                                                                               "content":  {
+                                                                                               "application/json":  {
+                                                                                                                        "schema":  {
+                                                                                                                                       "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                   }
+                                                                                                                    }
+                                                                                           }
+                                                                           }
+                                                               },
+                                                 "security":  [
+                                                                  {
+                                                                      "APIKeyHeader":  [
+
+                                                                                       ]
+                                                                  }
+                                                              ]
+                                             }
+                                },
+                  "/products/{product_id}":  {
+                                                 "put":  {
+                                                             "summary":  "Update Product",
+                                                             "operationId":  "update_product_products__product_id__put",
+                                                             "security":  [
+                                                                              {
+                                                                                  "APIKeyHeader":  [
+
+                                                                                                   ]
+                                                                              }
+                                                                          ],
+                                                             "parameters":  [
+                                                                                {
+                                                                                    "name":  "product_id",
+                                                                                    "in":  "path",
+                                                                                    "required":  true,
+                                                                                    "schema":  {
+                                                                                                   "type":  "integer",
+                                                                                                   "title":  "Product Id"
+                                                                                               }
+                                                                                }
+                                                                            ],
+                                                             "requestBody":  {
+                                                                                 "required":  true,
+                                                                                 "content":  {
+                                                                                                 "application/json":  {
+                                                                                                                          "schema":  {
+                                                                                                                                         "$ref":  "#/components/schemas/ProductUpdate"
+                                                                                                                                     }
+                                                                                                                      }
+                                                                                             }
+                                                                             },
+                                                             "responses":  {
+                                                                               "200":  {
+                                                                                           "description":  "Successful Response",
+                                                                                           "content":  {
+                                                                                                           "application/json":  {
+                                                                                                                                    "schema":  {
+
+                                                                                                                                               }
+                                                                                                                                }
+                                                                                                       }
+                                                                                       },
+                                                                               "422":  {
+                                                                                           "description":  "Validation Error",
+                                                                                           "content":  {
+                                                                                                           "application/json":  {
+                                                                                                                                    "schema":  {
+                                                                                                                                                   "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                               }
+                                                                                                                                }
+                                                                                                       }
+                                                                                       }
+                                                                           }
+                                                         }
+                                             },
+                  "/sales":  {
+                                 "get":  {
+                                             "summary":  "View Sales",
+                                             "operationId":  "view_sales_sales_get",
+                                             "responses":  {
+                                                               "200":  {
+                                                                           "description":  "Successful Response",
+                                                                           "content":  {
+                                                                                           "application/json":  {
+                                                                                                                    "schema":  {
+
+                                                                                                                               }
+                                                                                                                }
+                                                                                       }
+                                                                       }
+                                                           },
+                                             "security":  [
+                                                              {
+                                                                  "APIKeyHeader":  [
+
+                                                                                   ]
+                                                              }
+                                                          ]
+                                         },
+                                 "post":  {
+                                              "summary":  "Record Sale",
+                                              "operationId":  "record_sale_sales_post",
+                                              "requestBody":  {
+                                                                  "content":  {
+                                                                                  "application/json":  {
+                                                                                                           "schema":  {
+                                                                                                                          "$ref":  "#/components/schemas/SaleCreate"
+                                                                                                                      }
+                                                                                                       }
+                                                                              },
+                                                                  "required":  true
+                                                              },
+                                              "responses":  {
+                                                                "201":  {
+                                                                            "description":  "Successful Response",
+                                                                            "content":  {
+                                                                                            "application/json":  {
+                                                                                                                     "schema":  {
+
+                                                                                                                                }
+                                                                                                                 }
+                                                                                        }
+                                                                        },
+                                                                "422":  {
+                                                                            "description":  "Validation Error",
+                                                                            "content":  {
+                                                                                            "application/json":  {
+                                                                                                                     "schema":  {
+                                                                                                                                    "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                }
+                                                                                                                 }
+                                                                                        }
+                                                                        }
+                                                            },
+                                              "security":  [
+                                                               {
+                                                                   "APIKeyHeader":  [
+
+                                                                                    ]
+                                                               }
+                                                           ]
+                                          }
+                             },
+                  "/expenses":  {
+                                    "get":  {
+                                                "summary":  "View Expenses",
+                                                "operationId":  "view_expenses_expenses_get",
+                                                "responses":  {
+                                                                  "200":  {
+                                                                              "description":  "Successful Response",
+                                                                              "content":  {
+                                                                                              "application/json":  {
+                                                                                                                       "schema":  {
+
+                                                                                                                                  }
+                                                                                                                   }
+                                                                                          }
+                                                                          }
+                                                              },
+                                                "security":  [
+                                                                 {
+                                                                     "APIKeyHeader":  [
+
+                                                                                      ]
+                                                                 }
+                                                             ]
+                                            },
+                                    "post":  {
+                                                 "summary":  "Add Expense",
+                                                 "operationId":  "add_expense_expenses_post",
+                                                 "requestBody":  {
+                                                                     "content":  {
+                                                                                     "application/json":  {
+                                                                                                              "schema":  {
+                                                                                                                             "$ref":  "#/components/schemas/ExpenseCreate"
+                                                                                                                         }
+                                                                                                          }
+                                                                                 },
+                                                                     "required":  true
+                                                                 },
+                                                 "responses":  {
+                                                                   "201":  {
+                                                                               "description":  "Successful Response",
+                                                                               "content":  {
+                                                                                               "application/json":  {
+                                                                                                                        "schema":  {
+
+                                                                                                                                   }
+                                                                                                                    }
+                                                                                           }
+                                                                           },
+                                                                   "422":  {
+                                                                               "description":  "Validation Error",
+                                                                               "content":  {
+                                                                                               "application/json":  {
+                                                                                                                        "schema":  {
+                                                                                                                                       "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                   }
+                                                                                                                    }
+                                                                                           }
+                                                                           }
+                                                               },
+                                                 "security":  [
+                                                                  {
+                                                                      "APIKeyHeader":  [
+
+                                                                                       ]
+                                                                  }
+                                                              ]
+                                             }
+                                },
+                  "/inventory":  {
+                                     "get":  {
+                                                 "summary":  "View Inventory",
+                                                 "operationId":  "view_inventory_inventory_get",
+                                                 "responses":  {
+                                                                   "200":  {
+                                                                               "description":  "Successful Response",
+                                                                               "content":  {
+                                                                                               "application/json":  {
+                                                                                                                        "schema":  {
+
+                                                                                                                                   }
+                                                                                                                    }
+                                                                                           }
+                                                                           }
+                                                               },
+                                                 "security":  [
+                                                                  {
+                                                                      "APIKeyHeader":  [
+
+                                                                                       ]
+                                                                  }
+                                                              ]
+                                             }
+                                 },
+                  "/analytics":  {
+                                     "get":  {
+                                                 "summary":  "Business Analytics",
+                                                 "operationId":  "business_analytics_analytics_get",
+                                                 "responses":  {
+                                                                   "200":  {
+                                                                               "description":  "Successful Response",
+                                                                               "content":  {
+                                                                                               "application/json":  {
+                                                                                                                        "schema":  {
+
+                                                                                                                                   }
+                                                                                                                    }
+                                                                                           }
+                                                                           }
+                                                               },
+                                                 "security":  [
+                                                                  {
+                                                                      "APIKeyHeader":  [
+
+                                                                                       ]
+                                                                  }
+                                                              ]
+                                             }
+                                 }
+              },
+    "components":  {
+                       "schemas":  {
+                                       "ExpenseCreate":  {
+                                                             "properties":  {
+                                                                                "description":  {
+                                                                                                    "type":  "string",
+                                                                                                    "maxLength":  200,
+                                                                                                    "minLength":  1,
+                                                                                                    "title":  "Description"
+                                                                                                },
+                                                                                "amount":  {
+                                                                                               "type":  "number",
+                                                                                               "exclusiveMinimum":  0.0,
+                                                                                               "title":  "Amount"
+                                                                                           }
+                                                                            },
+                                                             "type":  "object",
+                                                             "required":  [
+                                                                              "description",
+                                                                              "amount"
+                                                                          ],
+                                                             "title":  "ExpenseCreate"
+                                                         },
+                                       "HTTPValidationError":  {
+                                                                   "properties":  {
+                                                                                      "detail":  {
+                                                                                                     "items":  {
+                                                                                                                   "$ref":  "#/components/schemas/ValidationError"
+                                                                                                               },
+                                                                                                     "type":  "array",
+                                                                                                     "title":  "Detail"
+                                                                                                 }
+                                                                                  },
+                                                                   "type":  "object",
+                                                                   "title":  "HTTPValidationError"
+                                                               },
+                                       "ProductCreate":  {
+                                                             "properties":  {
+                                                                                "name":  {
+                                                                                             "type":  "string",
+                                                                                             "maxLength":  100,
+                                                                                             "minLength":  1,
+                                                                                             "title":  "Name"
+                                                                                         },
+                                                                                "selling_price":  {
+                                                                                                      "type":  "number",
+                                                                                                      "minimum":  0.0,
+                                                                                                      "title":  "Selling Price"
+                                                                                                  },
+                                                                                "cost_price":  {
+                                                                                                   "type":  "number",
+                                                                                                   "minimum":  0.0,
+                                                                                                   "title":  "Cost Price"
+                                                                                               },
+                                                                                "quantity":  {
+                                                                                                 "type":  "integer",
+                                                                                                 "minimum":  0.0,
+                                                                                                 "title":  "Quantity"
+                                                                                             }
+                                                                            },
+                                                             "type":  "object",
+                                                             "required":  [
+                                                                              "name",
+                                                                              "selling_price",
+                                                                              "cost_price",
+                                                                              "quantity"
+                                                                          ],
+                                                             "title":  "ProductCreate"
+                                                         },
+                                       "ProductUpdate":  {
+                                                             "properties":  {
+                                                                                "selling_price":  {
+                                                                                                      "anyOf":  [
+                                                                                                                    {
+                                                                                                                        "type":  "number",
+                                                                                                                        "minimum":  0.0
+                                                                                                                    },
+                                                                                                                    {
+                                                                                                                        "type":  "null"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                      "title":  "Selling Price"
+                                                                                                  },
+                                                                                "cost_price":  {
+                                                                                                   "anyOf":  [
+                                                                                                                 {
+                                                                                                                     "type":  "number",
+                                                                                                                     "minimum":  0.0
+                                                                                                                 },
+                                                                                                                 {
+                                                                                                                     "type":  "null"
+                                                                                                                 }
+                                                                                                             ],
+                                                                                                   "title":  "Cost Price"
+                                                                                               },
+                                                                                "quantity":  {
+                                                                                                 "anyOf":  [
+                                                                                                               {
+                                                                                                                   "type":  "integer",
+                                                                                                                   "minimum":  0.0
+                                                                                                               },
+                                                                                                               {
+                                                                                                                   "type":  "null"
+                                                                                                               }
+                                                                                                           ],
+                                                                                                 "title":  "Quantity"
+                                                                                             }
+                                                                            },
+                                                             "type":  "object",
+                                                             "title":  "ProductUpdate"
+                                                         },
+                                       "SaleCreate":  {
+                                                          "properties":  {
+                                                                             "product_id":  {
+                                                                                                "type":  "integer",
+                                                                                                "exclusiveMinimum":  0.0,
+                                                                                                "title":  "Product Id"
+                                                                                            },
+                                                                             "quantity":  {
+                                                                                              "type":  "integer",
+                                                                                              "exclusiveMinimum":  0.0,
+                                                                                              "title":  "Quantity"
+                                                                                          }
+                                                                         },
+                                                          "type":  "object",
+                                                          "required":  [
+                                                                           "product_id",
+                                                                           "quantity"
+                                                                       ],
+                                                          "title":  "SaleCreate"
+                                                      },
+                                       "ValidationError":  {
+                                                               "properties":  {
+                                                                                  "loc":  {
+                                                                                              "items":  {
+                                                                                                            "anyOf":  [
+                                                                                                                          {
+                                                                                                                              "type":  "string"
+                                                                                                                          },
+                                                                                                                          {
+                                                                                                                              "type":  "integer"
+                                                                                                                          }
+                                                                                                                      ]
+                                                                                                        },
+                                                                                              "type":  "array",
+                                                                                              "title":  "Location"
+                                                                                          },
+                                                                                  "msg":  {
+                                                                                              "type":  "string",
+                                                                                              "title":  "Message"
+                                                                                          },
+                                                                                  "type":  {
+                                                                                               "type":  "string",
+                                                                                               "title":  "Error Type"
+                                                                                           },
+                                                                                  "input":  {
+                                                                                                "title":  "Input"
+                                                                                            },
+                                                                                  "ctx":  {
+                                                                                              "type":  "object",
+                                                                                              "title":  "Context"
+                                                                                          }
+                                                                              },
+                                                               "type":  "object",
+                                                               "required":  [
+                                                                                "loc",
+                                                                                "msg",
+                                                                                "type"
+                                                                            ],
+                                                               "title":  "ValidationError"
+                                                           }
+                                   },
+                       "securitySchemes":  {
+                                               "APIKeyHeader":  {
+                                                                    "type":  "apiKey",
+                                                                    "in":  "header",
+                                                                    "name":  "X-API-Key"
+                                                                }
+                                           }
+                   },
+    "servers":  [
+                    {
+                        "url":  "https://unable-ragged-lumping.ngrok-free.dev"
+                    }
+                ]
+}
