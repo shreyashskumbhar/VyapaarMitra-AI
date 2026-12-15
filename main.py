@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 from typing import Optional
 import os
 
-from database import get_connection, initialize_database
+from database import get_connection, initialize_database, seed_demo_data
 
 
 # --------------------------------------------------
@@ -41,6 +41,7 @@ def verify_api_key(api_key: str = Depends(api_key_header)):
 @app.on_event("startup")
 def startup():
     initialize_database()
+    seed_demo_data()
 
 
 # --------------------------------------------------
